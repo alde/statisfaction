@@ -166,6 +166,8 @@ function Statisfaction:OnSlashCommand(input)
         self:Print("Position reset.")
     elseif cmd == "info" then
         self:PrintInfo()
+    elseif cmd == "pawn" then
+        self:ShowPawnTag()
     else
         self:Print("Statisfaction v" .. self.VERSION)
         self:Print("  /statis          - Toggle the panel")
@@ -175,6 +177,7 @@ function Statisfaction:OnSlashCommand(input)
         self:Print("  /statis compact  - Toggle compact mode")
         self:Print("  /statis reset    - Reset position")
         self:Print("  /statis info     - Print spec, hero tree and priority")
+        self:Print("  /statis pawn     - Pawn import string for your current gear")
     end
 end
 

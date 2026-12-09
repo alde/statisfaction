@@ -312,6 +312,7 @@ end
 
 function Statisfaction:Refresh()
     if not self.db then return end
+    self:UpdatePawnScale() -- whether or not the panel is shown
     local f = self:GetFrame()
     local db = self.db.profile
 

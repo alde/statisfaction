@@ -36,8 +36,23 @@ It also tracks secondary stat diminishing returns (DR) in real time, and pushes 
 | `/statis compact` | Toggle compact mode |
 | `/statis reset` | Reset position |
 | `/statis info` | Print spec, hero tree, priority and where it came from |
+| `/statis pawn` | Pawn import string for your current weights |
 
 `/statisfaction` works too. Settings also live under *Options > AddOns > Statisfaction*.
+
+## Pawn
+
+With [Pawn](https://www.curseforge.com/wow/addons/pawn) installed, Statisfaction adds a read-only scale for your spec (under *Statisfaction* in Pawn's scale list) and keeps it current as your gear, spec, hero tree or priority changes. It updates out of combat.
+
+The weights come from the priority, not from sims:
+
+- The top secondary is worth 1, and each rank below it 0.85 of the one above (`>` is a full rank, `>=` half a rank, `=` none).
+- Each weight is multiplied by the share of a rating point that DR lets through at your current rating: a stat in the 10% bracket counts ×0.9.
+- Your primary stat is worth 1.05.
+
+Those two numbers come from the Ask Mr. Robot scales bundled with Pawn, so a close comparison is only as good as the priority behind it. Weights are worked out at your current ratings, so a big gear jump is a first-order estimate until it recomputes after you equip.
+
+`/statis pawn` gives the same weights as an import string, for an editable copy or for sharing.
 
 ## Priorities from other addons
 

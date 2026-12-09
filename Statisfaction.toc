@@ -6,7 +6,7 @@
 ## IconTexture: Interface\Icons\INV_Misc_Gem_Variety_01
 ## SavedVariablesPerCharacter: StatisfactionDB
 ## Category: Combat
-## OptionalDeps: Ace3, LibSharedMedia-3.0
+## OptionalDeps: Ace3, LibSharedMedia-3.0, Pawn
 
 ## Libs
 Libs\LibStub\LibStub.lua
@@ -22,5 +22,6 @@ Statisfaction.lua
 Priorities.lua
 Data.lua
 HeroTrees.lua
+PawnScale.lua
 Panel.lua
 Options.lua
