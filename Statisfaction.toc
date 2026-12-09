@@ -1,4 +1,4 @@
-## Interface: 120100, 120105
+## Interface: 120107
 ## Title: Statisfaction
 ## Version: 1
 ## Notes: Secondary stat priority for your spec and hero tree, with live diminishing returns
