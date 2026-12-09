@@ -1,6 +1,5 @@
 local _, ns = ...
 local Statisfaction = ns.addon
-local IsSecret, SafeNumber = ns.IsSecret, ns.SafeNumber
 local STATS, STAT_ORDER = ns.STATS, ns.STAT_ORDER
 
 local PADDING = 8
@@ -12,8 +11,6 @@ local FULL_HEIGHT = 182
 
 local ICON_OK = "|TInterface\\RaidFrame\\ReadyCheck-Ready:0|t"
 local ICON_WARN = "|TInterface\\DialogFrame\\UI-Dialog-Icon-AlertNew:0|t"
-
-local cachedStats = {}
 
 -- True when the panel should dock to (and only show with) the Character panel.
 local function IsAttached()
@@ -311,46 +308,6 @@ function Statisfaction:ApplyFonts()
     end
 end
 
--- Live stat collection
-
-local function CollectStats()
-    local statData, penaltyDetails = {}, {}
-    for _, key in ipairs(STAT_ORDER) do
-        local def = STATS[key]
-        -- Combat ratings can come back as secret values (e.g. in combat / restricted
-        -- content). Secrets can't be used in arithmetic, comparisons or math.*, so
-        -- sanitize them here and fall back to the last known readable values.
-        local okB, rawBonus = pcall(GetCombatRatingBonus, def.crIndex)
-        local okR, rawRating = pcall(GetCombatRating, def.crIndex)
-        local cache = cachedStats[key]
-        local ratingBonus, rating, totalPercent
-        if not okB or not okR or IsSecret(rawBonus) or IsSecret(rawRating) then
-            ratingBonus = cache and cache.ratingBonus or 0
-            rating = cache and cache.rating or 0
-            totalPercent = cache and cache.totalPercent or 0
-        else
-            ratingBonus = SafeNumber(rawBonus, 0)
-            rating = SafeNumber(rawRating, 0)
-            totalPercent = SafeNumber(def.getVal(), 0)
-            cachedStats[key] = { ratingBonus = ratingBonus, rating = rating, totalPercent = totalPercent }
-        end
-        local penalty, tier, nextCap = ns.CalculateDR(ratingBonus)
-        if penalty > 0 then
-            penaltyDetails[#penaltyDetails + 1] =
-                string.format("%s (%.1f%%, -%d%% DR)", def.short, ratingBonus, penalty)
-        end
-        statData[key] = {
-            rating = rating,
-            ratingBonus = ratingBonus,
-            totalPercent = totalPercent,
-            penalty = penalty,
-            tier = tier,
-            nextCap = nextCap,
-        }
-    end
-    return statData, penaltyDetails
-end
-
 -- Refresh
 
 function Statisfaction:Refresh()
@@ -382,7 +339,7 @@ function Statisfaction:Refresh()
     f.specLabel:SetTextColor(classR, classG, classB)
     f.heroBadge:SetText(heroDisplay and ("[" .. heroDisplay .. "]") or "")
 
-    local statData, penaltyDetails = CollectStats()
+    local statData, penaltyDetails = ns.CollectStats()
 
     -- Effective priority: stats past diminishing returns drop down the order,
     -- so the banner and rows show what to aim for right now.
